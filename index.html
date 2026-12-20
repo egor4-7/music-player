@@ -12,6 +12,7 @@
 :root{
   --pg:#bccaf5;--c1:#bccaf5;--c2:#8f93b9;--ac:#7fa4ff;--gc:#7fa4ff;
   --glow:20;--fs:15;--ic:24;--pb:60;--cv:88;--rad:26;--blur:16;--op:18;--bt:4;--bk:12;--tl:0;
+  --pulse:0;--pulse-amt:.6;
   --fg:#ffffff;--fg-sub:rgba(255,255,255,.78);--sh-rgb:30,30,44;--sh-fg:#ffffff;
   --ease:cubic-bezier(.22,1,.36,1);
 }
@@ -62,7 +63,7 @@ button:active{transform:scale(.93)}
   box-shadow:0 10px 28px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(0,0,0,.08);
 }
 
-.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;display:block}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block}
 .i.s{width:19px;height:19px}.i.f{fill:currentColor}.i.on{fill:var(--ac);stroke:var(--ac);filter:drop-shadow(0 0 8px var(--ac))}.i.dim{opacity:.72}
 
 #scr{
@@ -134,6 +135,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   box-shadow:0 6px 16px rgba(0,0,0,.14),inset 0 1px 2px rgba(255,255,255,.5);
   font-weight:600;font-size:.86em;white-space:nowrap;color:var(--fg);
 }
+.chips .chip{flex:0 0 auto;min-width:max-content;border-radius:22px}
 .chip.act{
   overflow:hidden;
   background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.66));
@@ -317,7 +319,7 @@ const TH=[
 {n:"Sand Yellow",c1:"#e8dfb6",c2:"#b2aa8c",ac:"#f5c030"},
 {n:"Sky Cyan",c1:"#93dbee",c2:"#6a9fb5",ac:"#19c7e8"}];
 let wph=0,PL=[],PF=[],AC=null,slpAt=0,slpTrack=0,dbReady=false,listLimit=40;
-const D={th:0,tone:null,acc:null,gc:null,glow:20,fs:15,ic:24,pb:60,cv:88,rad:26,blur:16,op:18,vol:100,spd:100,pulse:1,auto:1,bs:'classic',bt:4,bk:12,autoc:1,tlt:0,mq:1,txt:'auto'};
+const D={th:0,tone:null,acc:null,gc:null,glow:20,fs:15,ic:24,pb:60,cv:88,rad:26,blur:16,op:18,vol:100,spd:100,pulse:1,pulseAmt:60,auto:1,bs:'classic',bt:4,bk:12,autoc:1,tlt:0,mq:1,txt:'auto'};
 const FQ=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const PR={Flat:[0,0,0,0,0,0,0,0,0,0],"Бас":[6,5,4,2,0,0,0,0,0,0],"Вокал":[-2,-2,-1,1,3,4,3,1,0,-1],"Высокие":[0,0,0,0,0,1,3,4,5,6],"Рок":[5,3,1,-1,-2,0,2,4,5,5],"Электро":[5,4,1,0,-2,2,1,2,4,5],"Поп":[-1,2,4,4,2,0,-1,-1,-1,-1]};
 const SL=[["Свечение","glow",0,90],["Размер шрифта","fs",11,20],["Размер иконок","ic",16,40],["Кнопка play","pb",40,90],["Размер обложки","cv",60,100],["Скругление обложки","rad",0,70],["Размытие стекла","blur",0,40],["Плотность панелей","op",5,40]];
@@ -325,7 +327,7 @@ const I={
 music:'<path d="M9 18V6l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
 heart:'<path d="M12 20s-7-4.5-7-10a4 4 0 017-2.5A4 4 0 0119 10c0 5.5-7 10-7 10z"/>',
 eq:'<path d="M5 20V11M10 20V4M15 20V14M20 20V8"/>',
-gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7.5" stroke-dasharray="2.4 2.35" stroke-width="3"/>',
+gear:'<path d="M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>',
 search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/>',
 plus:'<path d="M12 5v14M5 12h14"/>',
 imp:'<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>',
@@ -426,7 +428,9 @@ function tick(){
 (function loop(){
   const playing=!au.paused;
   let v=0;if(an&&playing){an.getByteFrequencyData(bf);for(let i=0;i<8;i++)v+=bf[i];v=Math.pow(v/8/255,1.6)}
-  pv=pv*.75+v*.25;$('#app').style.setProperty('--pulse',S.pulse?pv.toFixed(3):0);
+  pv=pv*.75+v*.25;
+  const amt=S.pulse?((S.pulseAmt??60)/100):0;
+  $('#app').style.setProperty('--pulse',(pv*amt).toFixed(3));
   const c=$('#viz');
   if(c){const g=c.getContext('2d'),w=c.width=c.clientWidth*2,h=c.height=c.clientHeight*2,n=32,bw=w/n,t=TH[S.th];
     g.clearRect(0,0,w,h);g.shadowColor=S.gc||S.acc||t.ac;g.shadowBlur=Math.min(S.glow*.35,12);g.fillStyle='rgba(255,255,255,.9)';
@@ -453,6 +457,7 @@ function theme(){
     rs.setProperty('--sh-fg','#ffffff');
   }
   ['glow','fs','ic','pb','cv','rad','blur','op','bt','bk'].forEach(k=>rs.setProperty('--'+k,S[k]));
+  rs.setProperty('--pulse-amt',((S.pulseAmt??60)/100).toFixed(2));
   rs.setProperty('--tl',S.tlt?1:0);
   const tc=$('#tc');if(tc)tc.content=c1;
   au.volume=S.vol/100;au.playbackRate=S.spd/100;marq();
@@ -525,7 +530,7 @@ function screen0(){
 <div class="gl card"><div class="rw"><label>Цвет текста</label><div class="chips" style="margin:0">${[['auto','Авто'],['white','Белый'],['black','Чёрный']].map(([k,l])=>`<button class="chip${S.txt===k?' act':''}" style="padding:6px 11px;font-size:.8em" data-a="txt" data-v="${k}">${l}</button>`).join('')}</div></div><div class="rw"><label>Автоцвет по обложке</label>${tg('autoc',S.autoc)}</div><div class="rw"><label>Тон карточек</label><input type="color" data-c="tone" value="${S.tone||t.c1}"></div><div class="rw"><label>Акцент</label><input type="color" data-c="acc" value="${S.acc||t.ac}"></div><div class="rw"><label>Цвет свечения</label><input type="color" data-c="gc" value="${S.gc||S.acc||t.ac}"></div></div>
 <h3>Оформление</h3><div class="gl card">${SL.map(([l,k,a,b])=>`<div class="rw"><label>${l}</label><input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"><output>${S[k]}</output></div>`).join('')}</div>
 <h3>Полоска прогресса</h3><div class="chips">${BS.map(([k,n])=>`<button class="chip${S.bs===k?' act':''}" data-a="bs" data-v="${k}">${n}</button>`).join('')}</div><div class="gl card" style="padding-top:6px"><div class="pw ${pwc()}" data-pv=".62" style="pointer-events:none"><div class="bar"><div class="fill" style="width:62%"></div><div class="knob" style="left:62%"></div></div><canvas class="bc"></canvas></div>${[['Толщина','bt',2,14],['Размер бегунка','bk',0,26]].map(([l,k,a,b])=>`<div class="rw"><label>${l}</label><input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"><output>${S[k]}</output></div>`).join('')}</div>
-<h3>Воспроизведение</h3><div class="gl card"><div class="rw"><label>Бегущая строка для длинных текстов</label>${tg('mq',S.mq)}</div><div class="rw"><label>Пульсация свечения под музыку</label>${tg('pulse',S.pulse)}</div><div class="rw"><label>Эффект наклона (блики и 3D)</label>${tg('tlt',S.tlt)}</div><div class="rw"><label>Громкость</label><input type="range" data-k="vol" min="0" max="100" value="${S.vol}"><output>${S.vol}</output></div><div class="rw"><label>Скорость, %</label><input type="range" data-k="spd" min="50" max="150" value="${S.spd}"><output>${S.spd}</output></div></div>
+<h3>Воспроизведение</h3><div class="gl card"><div class="rw"><label>Бегущая строка для длинных текстов</label>${tg('mq',S.mq)}</div><div class="rw"><label>Пульсация свечения под музыку</label>${tg('pulse',S.pulse)}</div><div class="rw"><label>Сила пульсации</label><input type="range" data-k="pulseAmt" min="0" max="100" value="${S.pulseAmt??60}"><output>${S.pulseAmt??60}</output></div><div class="rw"><label>Эффект наклона (блики и 3D)</label>${tg('tlt',S.tlt)}</div><div class="rw"><label>Громкость</label><input type="range" data-k="vol" min="0" max="100" value="${S.vol}"><output>${S.vol}</output></div><div class="rw"><label>Скорость, %</label><input type="range" data-k="spd" min="50" max="150" value="${S.spd}"><output>${S.spd}</output></div></div>
 <h3>Офлайн кэш</h3><div class="gl card"><div class="rw"><label>Сохранять новые треки офлайн</label>${tg('auto',S.auto)}</div><div class="small">В кэше: ${used.length} из ${T.length} треков, ${mb} МБ. Кэшированные песни остаются в библиотеке после перезапуска и играют без интернета.</div><div class="acts" style="margin:10px 0 2px"><button class="chip" data-a="cacheall">${ic('dl','s')}Кэшировать всё</button><button class="chip" data-a="clearcache">${ic('trash','s')}Очистить</button></div></div>
 <div style="margin-top:16px"><button class="chip" data-a="reset">Сбросить оформление</button></div>`;
 }
@@ -660,7 +665,7 @@ eqon:()=>{EQ.on=EQ.on?0:1;applyEQ();save();render()},
 pre:e=>{EQ.g=PR[e.dataset.v].slice();EQ.p=e.dataset.v;applyEQ();save();render()},
 cacheall:async()=>{for(const t of T)if(!t.off)await cache(t);render()},
 clearcache:async()=>{try{await tx('readwrite',s=>s.clear())}catch(e){}T.forEach(t=>t.off=0);render()},
-reset:()=>{const k=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','mq','txt'];k.forEach(x=>S[x]=D[x]);theme();save();render()}
+reset:()=>{const k=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','mq','txt'];k.forEach(x=>S[x]=D[x]);theme();save();render()}
 };
 document.addEventListener('click',e=>{if(lpF){lpF=0;e.stopPropagation();return}const el=e.target.closest('[data-a]');if(!el)return;e.stopPropagation();const f=A[el.dataset.a];f&&f(el)});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
@@ -709,7 +714,7 @@ function drawBars(){
     if(S.bs==='wave'&&S.bk>0){const r=S.bk*k/2;g.fillStyle='#fff';g.shadowColor=gcol;g.shadowBlur=Math.min(S.glow*.3,10);g.beginPath();g.arc(Math.max(r,Math.min(W-r,x1)),mid,r,0,7);g.fill()}
   })
 }
-const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','autoc','tlt','mq','txt'];
+const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','autoc','tlt','mq','txt'];
 function autoColor(t){
   if(!t||!t.cov){AC=null;theme();return}
   const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let r=0,gr=0,b=0,n=0;
