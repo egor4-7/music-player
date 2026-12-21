@@ -21,7 +21,6 @@ html,body{
   height:100%;min-height:100dvh;margin:0;padding:0;background:var(--c1);overflow:hidden;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
 }
-/* Единый фон на весь экран, включая область статус-бара iOS */
 body::before{
   content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:linear-gradient(165deg,var(--c1),var(--c2));
@@ -55,7 +54,6 @@ button:active{transform:scale(.93)}
   .mini{left:max(16px,env(safe-area-inset-left,0px));right:max(16px,env(safe-area-inset-right,0px))}
 }
 
-/* Фоновая обложка уходит за пределы safe-area без верхней полосы */
 .bgc{
   position:fixed;inset:-14%;z-index:0;pointer-events:none;
   background-size:cover;background-position:center;filter:blur(48px) saturate(1.35);opacity:.55;
@@ -75,13 +73,28 @@ button:active{transform:scale(.93)}
 
 #scr{
   position:absolute;inset:0;z-index:1;overflow-y:auto;
-  padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(190px + env(safe-area-inset-bottom,0px));
+  padding:0 16px calc(190px + env(safe-area-inset-bottom,0px));
   scrollbar-width:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0px,#000 calc(env(safe-area-inset-top,0px) + 12px),#000 100%);
-  mask-image:linear-gradient(to bottom,transparent 0px,#000 calc(env(safe-area-inset-top,0px) + 12px),#000 100%);
 }
 #scr::-webkit-scrollbar{display:none}
-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+
+/* Плавающий верхний блок над списком */
+.fl{
+  position:sticky;top:0;z-index:4;
+  margin:0 -16px 10px;
+  padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 88%,transparent) 0%,color-mix(in srgb,var(--c1) 72%,transparent) 78%,transparent 100%);
+  -webkit-backdrop-filter:blur(calc(var(--blur)*1px)) saturate(1.45);
+  backdrop-filter:blur(calc(var(--blur)*1px)) saturate(1.45);
+  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+}
+.fl header{margin-bottom:10px}
+.fl .search{margin-bottom:10px}
+.fl .seg{margin-bottom:2px}
+.fl .selbar{position:static;margin:0 0 10px}
+
+header{display:flex;align-items:center;justify-content:space-between;margin:calc(16px + env(safe-area-inset-top,0px)) 0 14px}
 h1{margin:0;font-size:1.9em;font-weight:700;letter-spacing:-.02em}
 h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.9px;opacity:.78;font-weight:600}
 
@@ -91,7 +104,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   border:1px solid rgba(255,255,255,.32);border-bottom-color:rgba(255,255,255,.12);
   box-shadow:0 6px 16px rgba(0,0,0,.14),inset 0 1px 2px rgba(255,255,255,.55);
 }
-.ib:active{transform:scale(.9);box-shadow:0 2px 8px rgba(0,0,0,.16),inset 0 1px 3px rgba(0,0,0,.2)}
+.ib:active{transform:scale(.9);box-shadow:0 2px 8px rgba(0,0,0,.16),inset 0 1px 3px rgba(255,255,255,.2)}
 
 .search{display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;border-radius:22px;margin-bottom:12px}
 .search input{all:unset;flex:1;color:var(--fg);font:inherit;min-width:0}.search input::placeholder{color:var(--fg-sub)}
@@ -429,7 +442,6 @@ async function imp(files){
   render();
 }
 
-/* Media Session API для экрана блокировки и фона на iPhone */
 function updateMediaSession(t){
   if(!('mediaSession' in navigator)||!t)return;
   try{
@@ -605,7 +617,11 @@ function lst(){
 const empty=()=>!dbReady
   ?`<div class="empty">${ic('music')}<b style="font-size:1.15em">Загрузка библиотеки…</b><p>Читаем кэш треков из памяти устройства.</p></div>`
   :`<div class="empty">${ic('music')}<b style="font-size:1.2em">Библиотека пуста</b><p>Загрузите mp3-файлы: названия, артисты, альбомы и обложки подтянутся из тегов.</p><button class="chip act" data-a="import">${ic('imp','s')}Загрузить mp3</button></div>`;
-function screen(){return(st.sel?selbar():'')+screen0()}
+function screen(){
+  const h=screen0(),sb=st.sel?selbar():'',j=h.indexOf('<div id="lst">'),k=h.indexOf('</header>');
+  const e=j>0?j:(k>0?k+9:0);
+  return e?`<div class="fl">${sb}${h.slice(0,e)}</div>${h.slice(e)}`:sb+h;
+}
 function screen0(){
   if(st.tab==='lib'&&st.det){const a=items();return`<header><button class="ib gl" data-a="back">${ic('back','s')}</button><h1 style="font-size:1.35em">${esc(st.det.k)}</h1><span style="width:40px"></span></header><div class="small" style="margin-bottom:10px">${a.length} песен</div>${acts()}${st.det.t==='pl'?`<div class="acts"><button class="chip" data-a="pldel">${ic('trash','s')}Удалить плейлист</button></div>`:''}${list(a)}`}
   if(st.tab==='lib'){
