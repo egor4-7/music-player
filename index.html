@@ -15,6 +15,8 @@
   --pulse:0;--pulse-amt:.6;
   --fg:#ffffff;--fg-sub:rgba(255,255,255,.78);--sh-rgb:30,30,44;--sh-fg:#ffffff;
   --ease:cubic-bezier(.22,1,.36,1);
+  --dock-y:156px;--dock-x:0px;--dock-scale:1;
+  --mini-y:88px;--tabs-y:14px;--sdrop-y:274px;--scr-bot:264px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -81,7 +83,7 @@ button:active{transform:scale(.93)}
   scrollbar-width:none;
 }
 #scr::-webkit-scrollbar{display:none}
-#scr.bot{padding-bottom:calc(264px + env(safe-area-inset-bottom,0px))}
+#scr.bot{padding-bottom:calc(var(--scr-bot) + env(safe-area-inset-bottom,0px))}
 header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 h1{margin:0;font-size:1.9em;font-weight:700;letter-spacing:-.02em}
 h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.9px;opacity:.78;font-weight:600}
@@ -121,7 +123,9 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   position:absolute;
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(156px,calc(env(safe-area-inset-bottom,0px) + 148px));
+  bottom:calc(var(--dock-y) + env(safe-area-inset-bottom,0px));
+  transform:translateX(var(--dock-x)) scale(var(--dock-scale));
+  transform-origin:center bottom;
   z-index:5;pointer-events:none;
 }
 #dock:not(:empty){pointer-events:auto}
@@ -175,7 +179,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
 .empty{text-align:center;padding:50px 20px;opacity:.95}.empty .i{width:54px;height:54px;margin:0 auto 14px;opacity:.85}.empty p{color:var(--fg-sub);margin:6px 0 18px}
 .card{border-radius:22px;padding:12px 14px}
 .rw{display:flex;align-items:center;gap:12px;margin:8px 0}.rw label{flex:1}.rw input[type=range]{flex:1.3;accent-color:var(--ac)}
-.rw output{width:36px;text-align:right;opacity:.85;font-size:.85em}
+.rw output{width:52px;text-align:right;opacity:.85;font-size:.82em;white-space:nowrap}
 .rw input[type=color]{width:44px;height:30px;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:0;background:none}
 
 .swr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
@@ -197,7 +201,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   position:absolute;
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(88px,calc(env(safe-area-inset-bottom,0px) + 80px));
+  bottom:calc(var(--mini-y) + env(safe-area-inset-bottom,0px));
   height:58px;border-radius:999px;display:none;align-items:center;gap:8px;padding:0 10px 0 8px;overflow:hidden;z-index:5;
   box-sizing:border-box;
   box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.45);
@@ -229,7 +233,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   position:absolute;
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(274px,calc(env(safe-area-inset-bottom,0px) + 266px));
+  bottom:calc(var(--sdrop-y) + env(safe-area-inset-bottom,0px));
   max-height:240px;overflow-y:auto;border-radius:22px;padding:6px;z-index:7;display:none;
   scrollbar-width:none;
 }
@@ -245,7 +249,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   position:absolute;
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
-  bottom:max(14px,calc(env(safe-area-inset-bottom,0px) + 6px));
+  bottom:calc(var(--tabs-y) + env(safe-area-inset-bottom,0px));
   display:flex;padding:6px;border-radius:999px;z-index:6;touch-action:none;
   box-sizing:border-box;
   box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px 2px rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.1);
@@ -395,7 +399,13 @@ const SET_SEARCH=[
   ["Избранное","fav","Избранное"]
 ];
 let wph=0,PL=[],PF=[],AC=null,slpAt=0,slpTrack=0,dbReady=false,listLimit=40;
-const D={th:0,tone:null,acc:null,gc:null,glow:20,fs:15,ic:24,pb:60,cv:88,rad:26,blur:16,op:18,vol:100,spd:100,pulse:1,pulseAmt:60,auto:1,bs:'classic',bt:4,bk:12,autoc:1,tlt:0,mq:1,txt:'auto'};
+const D={
+  th:0,tone:null,acc:null,gc:null,glow:20,fs:15,ic:24,pb:60,cv:88,rad:26,blur:16,op:18,
+  vol:100,spd:100,pulse:1,pulseAmt:60,auto:1,bs:'classic',bt:4,bk:12,autoc:1,tlt:0,mq:1,txt:'auto',
+  dockPos:'dock',dockHideMini:0,segMode:'bar',
+  dockY:156,dockX:0,dockScale:100,miniY:88,tabsY:14,
+  dockY_l:124,dockX_l:0,dockScale_l:100,miniY_l:78,tabsY_l:10
+};
 const FQ=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const PR={Flat:[0,0,0,0,0,0,0,0,0,0],"Бас":[6,5,4,2,0,0,0,0,0,0],"Вокал":[-2,-2,-1,1,3,4,3,1,0,-1],"Высокие":[0,0,0,0,0,1,3,4,5,6],"Рок":[5,3,1,-1,-2,0,2,4,5,5],"Электро":[5,4,1,0,-2,2,1,2,4,5],"Поп":[-1,2,4,4,2,0,-1,-1,-1,-1]};
 const SL=[["Свечение","glow",0,90],["Размер шрифта","fs",11,20],["Размер иконок","ic",16,40],["Кнопка play","pb",40,90],["Размер обложки","cv",60,100],["Скругление обложки","rad",0,70],["Размытие стекла","blur",0,40],["Плотность панелей","op",5,40]];
@@ -514,6 +524,32 @@ function tick(){
   if(playing||S.bs==='wave'||S.bs==='blocks'||S.bs==='spec')drawBars();
   requestAnimationFrame(loop)})();
 
+function isLand(){return window.innerWidth>window.innerHeight}
+function dockProfile(){
+  const l=isLand();
+  return{
+    y:Number(l?S.dockY_l:S.dockY)??156,
+    x:Number(l?S.dockX_l:S.dockX)??0,
+    scale:Number(l?S.dockScale_l:S.dockScale)??100,
+    miniY:Number(l?S.miniY_l:S.miniY)??88,
+    tabsY:Number(l?S.tabsY_l:S.tabsY)??14
+  };
+}
+function applyDockVars(){
+  const p=dockProfile();
+  const rs=document.documentElement.style;
+  rs.setProperty('--dock-y',p.y+'px');
+  rs.setProperty('--dock-x',p.x+'px');
+  rs.setProperty('--dock-scale',(p.scale/100).toFixed(2));
+  rs.setProperty('--mini-y',p.miniY+'px');
+  rs.setProperty('--tabs-y',p.tabsY+'px');
+  const scrBot=Math.max(p.y+118,p.miniY+140,p.tabsY+180);
+  rs.setProperty('--scr-bot',scrBot+'px');
+  const dock=$('#dock');
+  const hasDock=dock&&dock.children.length>0;
+  rs.setProperty('--sdrop-y',(hasDock?p.y+118:p.miniY+74)+'px');
+}
+
 function theme(){
   const t=TH[S.th],AA=S.autoc&&AC,c1=S.tone||(AA?AA.c1:t.c1),c2=S.tone?shade(c1,.78):(AA?AA.c2:t.c2),ac=S.acc||(AA?AA.ac:t.ac),gc=S.gc||S.acc||(AA?AA.ac:t.ac);
   const rs=document.documentElement.style;
@@ -535,6 +571,7 @@ function theme(){
   ['glow','fs','ic','pb','cv','rad','blur','op','bt','bk'].forEach(k=>rs.setProperty('--'+k,S[k]));
   rs.setProperty('--pulse-amt',((S.pulseAmt??60)/100).toFixed(2));
   rs.setProperty('--tl',S.tlt?1:0);
+  applyDockVars();
   const tc=$('#tc');if(tc)tc.content=c1;
   au.volume=S.vol/100;au.playbackRate=S.spd/100;marq();
 }
@@ -594,14 +631,30 @@ function screen0(){
   if(st.tab==='lib'&&st.det){const a=items();return`<header><button class="ib gl" data-a="back">${ic('back','s')}</button><h1 style="font-size:1.35em">${esc(st.det.k)}</h1><span style="width:40px"></span></header><div class="small" style="margin-bottom:10px">${a.length} песен</div>${acts()}${st.det.t==='pl'?`<div class="acts"><button class="chip" data-a="pldel">${ic('trash','s')}Удалить плейлист</button></div>`:''}${list(a)}`}
   if(st.tab==='lib'){
     const off=navigator.onLine?'':`<span class="chip" style="padding:6px 12px">${ic('off','s')}Офлайн</span>`;
-    return`<header><h1>Библиотека</h1><div style="display:flex;gap:8px;align-items:center">${off}<button class="ib gl" data-a="import">${ic('plus','s')}</button></div></header>`+(T.length?`<div class="search gl">${ic('search','s')}<input id="q" placeholder="Поиск" value="${esc(st.q)}"></div><div class="seg gl" id="segBar"><div class="seg-pill" id="segPill"></div>${SEGS.map(([k,n])=>`<button class="${st.seg===k?'on':''}" data-a="seg" data-v="${k}">${n}</button>`).join('')}</div><div id="lst">${lst()}</div>`:empty());
+    const topSearch=S.dockPos==='top'?`<div class="search gl">${ic('search','s')}<input id="q" placeholder="Поиск" value="${esc(st.q)}"></div>`:`<div class="search gl" style="display:none">${ic('search','s')}<input id="q" placeholder="Поиск" value="${esc(st.q)}"></div>`;
+    const segHtml=S.segMode==='hide'?'':`<div class="seg gl" id="segBar"><div class="seg-pill" id="segPill"></div>${SEGS.map(([k,n])=>`<button class="${st.seg===k?'on':''}" data-a="seg" data-v="${k}">${n}</button>`).join('')}</div>`;
+    return`<header><h1>Библиотека</h1><div style="display:flex;gap:8px;align-items:center">${off}<button class="ib gl" data-a="import">${ic('plus','s')}</button></div></header>`+(T.length?topSearch+segHtml+`<div id="lst">${lst()}</div>`:empty());
   }
   if(st.tab==='fav'){const a=items();return`<header><h1>Избранное</h1></header>`+(a.length?acts()+list(a):`<div class="empty">${ic('heart')}<b style="font-size:1.2em">Пока ничего нет</b><p>Нажмите сердечко у песни, чтобы добавить её сюда.</p></div>`)}
   if(st.tab==='eq')return`<header><h1>Эквалайзер</h1>${tg('eqon',EQ.on)}</header><canvas id="viz" class="gl"></canvas><div class="chips">${Object.keys(PR).map(p=>`<button class="chip${EQ.p===p?' act':''}" data-a="pre" data-v="${p}">${p}</button>`).join('')}</div>
 <div class="gl card eqb">${FQ.map((f,i)=>`<div class="band"><output>${EQ.g[i]>0?'+':''}${EQ.g[i]}</output><div class="vs"><input type="range" min="-12" max="12" step="1" value="${EQ.g[i]}" data-b="${i}"></div><span>${f>=1000?f/1000+'k':f}</span></div>`).join('')}</div>
 <div class="gl card" style="margin-top:12px"><div class="rw"><label>Предусиление, дБ</label><input type="range" min="-12" max="12" value="${EQ.pre}" data-pre><output>${EQ.pre}</output></div></div>`;
   const t=TH[S.th],used=T.filter(x=>x.off),mb=(used.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1);
-  return`<header><h1>Настройки</h1></header><h3>Профили</h3><div class="gl card">${PF.map((p,i)=>`<div class="row" data-a="pfap" data-i="${i}" style="padding:6px 4px"><div class="tx"><b>${esc(p.n)}</b></div><button data-a="pfdel" data-i="${i}">${ic('x','s')}</button></div>`).join('')}<button class="chip" data-a="pfnew" style="margin:4px 0">${ic('plus','s')}Сохранить текущий вид</button></div>
+  const dp=dockProfile(),land=isLand(),ky=land?'dockY_l':'dockY',kx=land?'dockX_l':'dockX',ks=land?'dockScale_l':'dockScale',km=land?'miniY_l':'miniY',kt=land?'tabsY_l':'tabsY';
+  return`<header><h1>Настройки</h1></header>
+<h3>Нижний бар, поиск и разделы (${land?'Альбом':'Портрет'})</h3>
+<div class="gl card">
+  <div class="rw"><label>Позиция поиска</label><div class="chips" style="margin:0">${[['dock','В доке'],['mini','В мини'],['top','Вверху']].map(([k,l])=>`<button class="chip${S.dockPos===k?' act':''}" style="padding:6px 10px;font-size:.78em" data-a="dockPos" data-v="${k}">${l}</button>`).join('')}</div></div>
+  <div class="rw"><label>Разделы (Песни, Альбомы…)</label><div class="chips" style="margin:0">${[['bar','Док'],['hide','Скрыть']].map(([k,l])=>`<button class="chip${S.segMode===k?' act':''}" style="padding:6px 10px;font-size:.78em" data-a="segMode" data-v="${k}">${l}</button>`).join('')}</div></div>
+  <div class="rw"><label>Прятать мини-плеер в библиотеке</label>${tg('dockHideMini',S.dockHideMini)}</div>
+  <div class="rw"><label>Высота дока</label><input type="range" data-dk="${ky}" min="64" max="260" value="${dp.y}"><output>${dp.y}px</output></div>
+  <div class="rw"><label>Сдвиг дока по X</label><input type="range" data-dk="${kx}" min="-48" max="48" value="${dp.x}"><output>${dp.x}px</output></div>
+  <div class="rw"><label>Масштаб дока, %</label><input type="range" data-dk="${ks}" min="80" max="115" value="${dp.scale}"><output>${dp.scale}%</output></div>
+  <div class="rw"><label>Высота мини-плеера</label><input type="range" data-dk="${km}" min="60" max="180" value="${dp.miniY}"><output>${dp.miniY}px</output></div>
+  <div class="rw"><label>Высота таб-бара</label><input type="range" data-dk="${kt}" min="4" max="44" value="${dp.tabsY}"><output>${dp.tabsY}px</output></div>
+  <div class="acts" style="margin:8px 0 2px"><button class="chip" data-a="dockResetPos">Сбросить расположение</button></div>
+</div>
+<h3>Профили</h3><div class="gl card">${PF.map((p,i)=>`<div class="row" data-a="pfap" data-i="${i}" style="padding:6px 4px"><div class="tx"><b>${esc(p.n)}</b></div><button data-a="pfdel" data-i="${i}">${ic('x','s')}</button></div>`).join('')}<button class="chip" data-a="pfnew" style="margin:4px 0">${ic('plus','s')}Сохранить текущий вид</button></div>
 <h3>Тема</h3><div class="swr">${TH.map((x,i)=>`<i class="${S.th===i?'on':''}" data-a="th" data-v="${i}" style="background-image:linear-gradient(135deg,${x.c1},${x.ac})"></i>`).join('')}</div>
 <div class="gl card"><div class="rw"><label>Цвет текста</label><div class="chips" style="margin:0">${[['auto','Авто'],['white','Белый'],['black','Чёрный']].map(([k,l])=>`<button class="chip${S.txt===k?' act':''}" style="padding:6px 11px;font-size:.8em" data-a="txt" data-v="${k}">${l}</button>`).join('')}</div></div><div class="rw"><label>Автоцвет по обложке</label>${tg('autoc',S.autoc)}</div><div class="rw"><label>Тон карточек</label><input type="color" data-c="tone" value="${S.tone||t.c1}"></div><div class="rw"><label>Акцент</label><input type="color" data-c="acc" value="${S.acc||t.ac}"></div><div class="rw"><label>Цвет свечения</label><input type="color" data-c="gc" value="${S.gc||S.acc||t.ac}"></div></div>
 <h3>Оформление</h3><div class="gl card">${SL.map(([l,k,a,b])=>`<div class="rw"><label>${l}</label><input type="range" data-k="${k}" min="${a}" max="${b}" value="${S[k]}"><output>${S[k]}</output></div>`).join('')}</div>
@@ -688,15 +741,17 @@ function renderSearchDrop(){
 
 function mini(){
   const t=cu(),e=$('#mini');
-  const show=!!(t||st.mSearch)&&!st.np;
+  const hiddenByDock=!!(S.dockHideMini&&st.tab==='lib'&&!st.det&&T.length);
+  const show=!!(t||st.mSearch)&&!st.np&&!hiddenByDock;
   e.style.display=show?'flex':'none';
   if(!show){$('#sdrop').classList.remove('open');return}
   const open=!!st.mSearch;
   e.classList.toggle('searching',open);
   const left=t?`${cv(t,'th')}<div class="mini-tx" data-a="npo"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div>`:`<div class="mini-tx"><b>Библиотека</b><span>Поиск</span></div>`;
+  const sBtn=S.dockPos==='mini'?`<button class="sbtn" data-a="mSearchOpen" aria-label="Поиск">${ic('search','s')}</button>`:'';
   const controls=open
     ?`<div class="mini-sbox">${ic('search','s')}<input id="mqInp" placeholder="Треки, альбомы, настройки…" value="${esc(st.q)}"><button data-a="mSearchClose" aria-label="Закрыть поиск">${ic('x','s')}</button></div>`
-    :`<div class="mini-spacer"></div><button class="sbtn" data-a="mSearchOpen" aria-label="Поиск">${ic('search','s')}</button>${t?`<button class="pbtn" data-a="pp">${ic(au.paused?'play':'pause','f')}</button><button data-a="nx">${ic('next','s')}</button>`:''}`;
+    :`<div class="mini-spacer"></div>${sBtn}${t?`<button class="pbtn" data-a="pp">${ic(au.paused?'play':'pause','f')}</button><button data-a="nx">${ic('next','s')}</button>`:''}`;
   e.innerHTML=`${left}${controls}<div class="mp"><i id="mf"></i></div>`;
   renderSearchDrop();
 }
@@ -727,6 +782,7 @@ function render(){
   if(typeof window.dockReset==='function')window.dockReset();
   s.innerHTML=screen();s.scrollTop=y;tabs();segs();mini();npr();sheet();updPlay();tick();marq();
   if(typeof window.dockMove==='function')window.dockMove();
+  applyDockVars();
 }
 const A={
 tab:e=>{st.sel=null;st.tab=e.dataset.v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()},
@@ -734,6 +790,15 @@ seg:e=>{st.sel=null;st.seg=e.dataset.v;listLimit=40;render()},
 moreRows:()=>{listLimit+=60;const l=$('#lst');if(l){l.innerHTML=lst();marq()}else render()},
 det:e=>{st.sel=null;st.det={t:e.dataset.t,k:e.dataset.v};listLimit=40;$('#scr').scrollTop=0;render()},
 back:()=>{st.sel=null;st.det=null;listLimit=40;render()},
+dockPos:e=>{S.dockPos=e.dataset.v;save();render()},
+segMode:e=>{S.segMode=e.dataset.v;save();render()},
+dockHideMini:()=>{S.dockHideMini=S.dockHideMini?0:1;save();render()},
+dockResetPos:()=>{
+  const l=isLand();
+  if(l){S.dockY_l=D.dockY_l;S.dockX_l=D.dockX_l;S.dockScale_l=D.dockScale_l;S.miniY_l=D.miniY_l;S.tabsY_l=D.tabsY_l;}
+  else{S.dockY=D.dockY;S.dockX=D.dockX;S.dockScale=D.dockScale;S.miniY=D.miniY;S.tabsY=D.tabsY;}
+  save();applyDockVars();render();toast('Расположение сброшено');
+},
 mSearchOpen:()=>{st.mSearch=1;mini();setTimeout(()=>$('#mqInp')?.focus(),20)},
 mSearchClose:()=>{st.mSearch=0;st.q='';const q=$('#q');if(q)q.value='';const l=$('#lst');if(l)l.innerHTML=lst();mini()},
 sgoTab:e=>{st.mSearch=0;st.tab=e.dataset.v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()},
@@ -792,7 +857,7 @@ eqon:()=>{EQ.on=EQ.on?0:1;applyEQ();save();render()},
 pre:e=>{EQ.g=PR[e.dataset.v].slice();EQ.p=e.dataset.v;applyEQ();save();render()},
 cacheall:async()=>{for(const t of T)if(!t.off)await cache(t);render()},
 clearcache:async()=>{try{await tx('readwrite',s=>s.clear())}catch(e){}T.forEach(t=>t.off=0);render()},
-reset:()=>{const k=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','mq','txt'];k.forEach(x=>S[x]=D[x]);theme();save();render()}
+reset:()=>{Object.assign(S,D);theme();save();render()}
 };
 document.addEventListener('click',e=>{if(lpF){lpF=0;e.stopPropagation();return}const el=e.target.closest('[data-a]');if(!el)return;e.stopPropagation();const f=A[el.dataset.a];f&&f(el)});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
@@ -804,6 +869,12 @@ document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
     const l=$('#lst');if(l){l.innerHTML=lst();marq()}
     renderSearchDrop();
     return;
+  }
+  if(d.dk){
+    S[d.dk]=+t.value;
+    const suf=d.dk.startsWith('dockScale')?'%':'px';
+    t.parentNode.querySelector('output').textContent=t.value+suf;
+    applyDockVars();save();return;
   }
   if(d.k){S[d.k]=+t.value;t.parentNode.querySelector('output').textContent=t.value;theme();save()}
   else if(d.c){S[d.c]=t.value;theme();save()}
@@ -849,7 +920,7 @@ function drawBars(){
     if(S.bs==='wave'&&S.bk>0){const r=S.bk*k/2;g.fillStyle='#fff';g.shadowColor=gcol;g.shadowBlur=Math.min(S.glow*.3,10);g.beginPath();g.arc(Math.max(r,Math.min(W-r,x1)),mid,r,0,7);g.fill()}
   })
 }
-const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','autoc','tlt','mq','txt'];
+const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','autoc','tlt','mq','txt','dockPos','dockHideMini','segMode','dockY','dockX','dockScale','miniY','tabsY','dockY_l','dockX_l','dockScale_l','miniY_l','tabsY_l'];
 function autoColor(t){
   if(!t||!t.cov){AC=null;theme();return}
   const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let r=0,gr=0,b=0,n=0;
@@ -874,7 +945,7 @@ const pl=n=>n%10===1&&n%100!==11?'песню':[2,3,4].includes(n%10)&&![12,13,14
 function selbar(){const n=st.sel.size,all=n&&n===items().length;return`<div class="selbar gl"><button class="ib" data-a="selx">${ic('x','s')}</button><b>Выбрано: ${n}</b><button class="chip" data-a="seall">${all?'Снять все':'Выбрать все'}</button><button class="chip act" data-a="sdelq">${ic('trash','s')}Удалить</button></div>`}
 $('#fA').onchange=e=>{imp([...e.target.files]);e.target.value=''};
 $('#fC').onchange=async e=>{const f=e.target.files[0],t=Tk(sheetT);if(f&&t){t.covBlob=f;t.cov=URL.createObjectURL(f);if(t.off)await cache(t);if(cu()&&cu().k===t.k)$('#bgc').style.backgroundImage=`url(${t.cov})`;render()}e.target.value=''};
-addEventListener('online',render);addEventListener('offline',render);addEventListener('resize',()=>{marq();tabs();segs()});document.fonts&&document.fonts.ready.then(marq);
+addEventListener('online',render);addEventListener('offline',render);addEventListener('resize',()=>{applyDockVars();marq();tabs();segs();if(st.tab==='set')render()});document.fonts&&document.fonts.ready.then(marq);
 (()=>{
   const s=$('#scr'),app=$('#app');
   if(!s||!app)return;
@@ -893,25 +964,36 @@ addEventListener('online',render);addEventListener('offline',render);addEventLis
     }
     dock.innerHTML='';
     s.classList.remove('bot');
+    applyDockVars();
   };
 
   window.dockMove=function(){
     const hdr=s.querySelector('header');
-    const seg=s.querySelector('#segBar');
-    const q=s.querySelector('.search');
+    const seg=S.segMode==='hide'?null:s.querySelector('#segBar');
+    const q=S.dockPos==='dock'?s.querySelector('.search'):null;
     const add=hdr&&hdr.querySelector('[data-a="import"]');
     if(hdr)hdr.style.display='';
-    const hasDock=!!(seg&&q&&add);
+    const hasDock=!!((seg||q)&&add);
     s.classList.toggle('bot',hasDock);
-    if(!hasDock)return;
-    homeHdr=hdr;
-    hdr.style.display='none';
-    const r=document.createElement('div');
-    r.className='dr';
-    r.append(q,add);
     dock.innerHTML='';
-    dock.append(r,seg);
+    if(!hasDock){applyDockVars();return}
+    homeHdr=hdr;
+    if(hdr)hdr.style.display='none';
+    if(q){
+      const r=document.createElement('div');
+      r.className='dr';
+      r.append(q,add);
+      dock.append(r);
+    }else if(add){
+      const r=document.createElement('div');
+      r.className='dr';
+      r.style.justifyContent='flex-end';
+      r.append(add);
+      dock.append(r);
+    }
+    if(seg)dock.append(seg);
     segs();
+    applyDockVars();
   };
 
   const mo=new MutationObserver(()=>{mo.disconnect();window.dockMove();observe()});
