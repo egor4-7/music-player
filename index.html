@@ -30,6 +30,12 @@ body{
   display:flex;justify-content:center;align-items:center;
   background:transparent;
 }
+#topfill{
+  position:fixed;top:0;left:0;right:0;
+  height:calc(env(safe-area-inset-top,0px) + 2px);
+  background:var(--c1);z-index:50;pointer-events:none;
+  transition:background .45s var(--ease);
+}
 input,textarea{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button{
   all:unset;cursor:pointer;box-sizing:border-box;
@@ -73,23 +79,21 @@ button:active{transform:scale(.93)}
 
 #scr{
   position:absolute;inset:0;z-index:1;overflow-y:auto;
-  padding:0 16px calc(190px + env(safe-area-inset-bottom,0px));
+  padding:0 16px calc(210px + env(safe-area-inset-bottom,0px));
   scrollbar-width:none;
 }
 #scr::-webkit-scrollbar{display:none}
 
-/* Плавающий верхний блок над списком */
+/* Плотная плавающая шапка над списком без просвечивания строк */
 .fl{
   position:sticky;top:0;z-index:4;
   margin:0 -16px 10px;
   padding:calc(16px + env(safe-area-inset-top,0px)) 16px 12px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 88%,transparent) 0%,color-mix(in srgb,var(--c1) 72%,transparent) 78%,transparent 100%);
-  -webkit-backdrop-filter:blur(calc(var(--blur)*1px)) saturate(1.45);
-  backdrop-filter:blur(calc(var(--blur)*1px)) saturate(1.45);
-  -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
-  mask-image:linear-gradient(to bottom,#000 0%,#000 84%,transparent 100%);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 96%,transparent) 0%,color-mix(in srgb,var(--c1) 90%,transparent) 76%,color-mix(in srgb,var(--c1) 0%,transparent) 100%);
+  -webkit-backdrop-filter:blur(calc(var(--blur)*1.2px)) saturate(1.3);
+  backdrop-filter:blur(calc(var(--blur)*1.2px)) saturate(1.3);
 }
-.fl header{margin-bottom:10px}
+.fl header{margin:0 0 10px}
 .fl .search{margin-bottom:10px}
 .fl .seg{margin-bottom:2px}
 .fl .selbar{position:static;margin:0 0 10px}
@@ -104,7 +108,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   border:1px solid rgba(255,255,255,.32);border-bottom-color:rgba(255,255,255,.12);
   box-shadow:0 6px 16px rgba(0,0,0,.14),inset 0 1px 2px rgba(255,255,255,.55);
 }
-.ib:active{transform:scale(.9);box-shadow:0 2px 8px rgba(0,0,0,.16),inset 0 1px 3px rgba(255,255,255,.2)}
+.ib:active{transform:scale(.9);box-shadow:0 2px 8px rgba(0,0,0,.16),inset 0 1px 3px rgba(0,0,0,.2)}
 
 .search{display:flex;align-items:center;gap:8px;padding:0 14px;height:44px;border-radius:22px;margin-bottom:12px}
 .search input{all:unset;flex:1;color:var(--fg);font:inherit;min-width:0}.search input::placeholder{color:var(--fg-sub)}
@@ -193,7 +197,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 .band output{opacity:.85;height:12px}.vs{position:relative;width:26px;height:150px}.vs input{position:absolute;left:50%;top:50%;width:150px;transform:translate(-50%,-50%) rotate(-90deg);accent-color:var(--ac)}
 
 .mini{
-  position:absolute;left:12px;right:12px;bottom:calc(86px + env(safe-area-inset-bottom,0px));
+  position:absolute;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));
   height:62px;border-radius:26px;display:none;align-items:center;gap:10px;padding:0 10px 0 8px;overflow:hidden;z-index:5;
   box-shadow:0 12px 30px rgba(0,0,0,.2),inset 0 1px 2px rgba(255,255,255,.45);
 }
@@ -202,7 +206,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 .mp{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.25)}.mp i{display:block;height:100%;background:var(--ac)}
 
 .tabs{
-  position:absolute;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+  position:absolute;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
   display:flex;padding:6px;border-radius:32px;z-index:6;touch-action:none;
   box-shadow:0 12px 32px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.1);
 }
@@ -323,6 +327,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 </style>
 </head>
 <body>
+<div id="topfill"></div>
 <div class="app" id="app">
   <div class="bgc" id="bgc"></div>
   <main id="scr"></main>
@@ -563,7 +568,12 @@ function theme(){
   ['glow','fs','ic','pb','cv','rad','blur','op','bt','bk'].forEach(k=>rs.setProperty('--'+k,S[k]));
   rs.setProperty('--pulse-amt',((S.pulseAmt??60)/100).toFixed(2));
   rs.setProperty('--tl',S.tlt?1:0);
-  const tc=$('#tc');if(tc)tc.content=c1;
+  const tf=$('#topfill');if(tf)tf.style.background=c1;
+  if(theme.lc!==c1){
+    theme.lc=c1;
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m=>m.remove());
+    const tm=document.createElement('meta');tm.name='theme-color';tm.content=c1;document.head.appendChild(tm);
+  }
   au.volume=S.vol/100;au.playbackRate=S.spd/100;marq();
 }
 function marq(){
@@ -713,7 +723,7 @@ function sheet(){const e=$('#sheet'),t=Tk(sheetT);const G=h=>{e.classList.add('o
   e.innerHTML=`<div class="bk" data-a="shc"></div><div class="sh">`+(st.sh==='m'?`<div class="sht">${esc(t.title)}</div>${mi('pnext','next','Играть следующим')}${mi('padd','list','В плейлист')}${st.det&&st.det.t==='pl'?mi('prm','x','Убрать из плейлиста'):''}${mi('sfav','heart',F.has(t.id)?'Убрать из избранного':'В избранное')}${mi('soff2',t.off?'trash':'dl',t.off?'Удалить из офлайн-кэша':'Сохранить офлайн')}${mi('sed','edit','Изменить данные')}${mi('sdel','trash','Убрать из библиотеки')}`
   :`<div class="sht">Изменить данные</div>${[['title','Название'],['artist','Артист'],['album','Альбом'],['genre','Жанр']].map(([k,l])=>`<input type="text" id="e_${k}" placeholder="${l}" value="${esc(t[k])}">`).join('')}<textarea id="e_lyr" placeholder="Текст песни">${esc(t.lyr||'')}</textarea><div class="acts" style="margin:10px 0 0"><button class="chip" data-a="scov">${ic('img','s')}Обложка</button><button class="chip act" data-a="ssave">Сохранить</button></div>`)+`</div>`;
 }
-function render(){const s=$('#scr'),y=s.scrollTop;s.innerHTML=screen();s.scrollTop=y;tabs();segs();mini();npr();sheet();updPlay();tick();marq()}
+function render(){clearTimeout(mqTimer);const s=$('#scr'),y=s.scrollTop;s.innerHTML=screen();s.scrollTop=y;tabs();segs();mini();npr();sheet();updPlay();tick();marq()}
 const A={
 tab:e=>{st.sel=null;st.tab=e.dataset.v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()},
 seg:e=>{st.sel=null;st.seg=e.dataset.v;listLimit=40;render()},
@@ -842,7 +852,7 @@ const lpC=()=>clearTimeout(lpT);
 document.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lpX)+Math.abs(e.clientY-lpY)>10)lpC()});
 document.addEventListener('contextmenu',e=>{if(!e.target.matches('input,textarea'))e.preventDefault()});
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){save();}
+  if(document.hidden){clearTimeout(mqTimer);save();}
   else{
     if(ac&&ac.state!=='running'&&!au.paused)ac.resume().catch(()=>{});
     ensureLoop();
