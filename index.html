@@ -15,7 +15,7 @@
   --pulse:0;--pulse-amt:.6;
   --fg:#ffffff;--fg-sub:rgba(255,255,255,.78);--sh-rgb:30,30,44;--sh-fg:#ffffff;
   --ease:cubic-bezier(.22,1,.36,1);
-  --spring:cubic-bezier(.34,1.38,.64,1);
+  --spring:cubic-bezier(.34,1.32,.64,1);
   --dock-y:84px;--dock-x:0px;--dock-scale:1;
   --mini-pos:18;--mini-x:0px;--tabs-pos:2;--sdrop-y:274px;--scr-bot:264px;
   --cov-dur:320ms;
@@ -47,10 +47,13 @@ button:active{transform:scale(.92)}
   background:linear-gradient(165deg,var(--c1),var(--c2));
   font-size:calc(var(--fs)*1px);transition:background .55s var(--ease),color .32s var(--ease);
 }
-.app::after{
+.app::before{
   content:"";position:absolute;left:0;right:0;bottom:0;
-  height:calc(180px + env(safe-area-inset-bottom,0px));z-index:4;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--c2) 88%,transparent) 58%,var(--c2) 100%);
+  height:calc(74px + env(safe-area-inset-bottom,0px));z-index:3;pointer-events:none;
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  -webkit-mask-image:linear-gradient(to top,#000 45%,transparent 100%);
+  mask-image:linear-gradient(to top,#000 45%,transparent 100%);
+  background:linear-gradient(to top,color-mix(in srgb,var(--c2) 52%,transparent),transparent);
 }
 @media(min-width:520px) and (orientation:portrait){
   .app{border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
@@ -84,6 +87,8 @@ button:active{transform:scale(.92)}
   position:absolute;inset:0;z-index:1;overflow-y:auto;
   padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(206px + env(safe-area-inset-bottom,0px));
   scrollbar-width:none;transition:opacity .26s var(--ease);
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 148px),rgba(0,0,0,.25) calc(100% - 76px),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 148px),rgba(0,0,0,.25) calc(100% - 76px),transparent 100%);
 }
 #scr::-webkit-scrollbar{display:none}
 #scr.bot{padding-bottom:calc(var(--scr-bot) + env(safe-area-inset-bottom,0px))}
@@ -108,19 +113,19 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   touch-action:none;overflow:hidden;
 }
 .seg-pill{
-  position:absolute;top:3px;bottom:3px;left:4px;border-radius:21px;pointer-events:none;z-index:0;
+  position:absolute;top:5px;bottom:5px;left:4px;border-radius:19px;pointer-events:none;z-index:0;
   background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.18));
   border:1px solid rgba(255,255,255,.72);
   box-shadow:0 4px 16px rgba(0,0,0,.16),inset 0 1px 2px rgba(255,255,255,.88);
-  transition:transform .44s var(--spring),width .44s var(--spring),box-shadow .3s var(--ease);
+  transition:transform .4s var(--spring),width .4s var(--spring),box-shadow .3s var(--ease);
 }
-.seg.dragging .seg-pill{transition:none;transform:scaleX(1.08)}
+.seg.dragging .seg-pill{transition:none}
 .seg button{
-  position:relative;z-index:1;flex:1;text-align:center;padding:8px 2px;border-radius:18px;
-  font-size:.74em;font-weight:600;opacity:.76;white-space:nowrap;
-  transition:transform .34s var(--spring),opacity .28s var(--ease);
+  position:relative;z-index:1;flex:1;min-width:0;text-align:center;padding:8px 5px;border-radius:18px;
+  font-size:.72em;font-weight:600;opacity:.76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:transform .3s var(--spring),opacity .28s var(--ease);
 }
-.seg button.on{opacity:1;transform:scale(1.06);font-weight:700}
+.seg button.on{opacity:1;font-weight:700}
 
 #dock{
   position:absolute;
@@ -251,19 +256,20 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   transition:bottom .14s var(--ease);
 }
 .tab-pill{
-  position:absolute;top:4px;bottom:4px;left:5px;border-radius:999px;pointer-events:none;z-index:0;
+  position:absolute;top:5px;bottom:5px;left:5px;border-radius:999px;pointer-events:none;z-index:0;
   background:linear-gradient(145deg,rgba(255,255,255,.42),rgba(255,255,255,.18));
   border:1px solid rgba(255,255,255,.78);
   box-shadow:0 6px 20px rgba(0,0,0,.18),inset 0 1px 3px rgba(255,255,255,.9),0 0 calc(var(--glow)*.45px) color-mix(in srgb,var(--gc) 55%,transparent);
-  transition:transform .48s var(--spring),width .48s var(--spring),box-shadow .3s var(--ease);
+  transition:transform .42s var(--spring),width .42s var(--spring),box-shadow .3s var(--ease);
 }
-.tabs.dragging .tab-pill{transition:none;transform:scaleX(1.09)}
+.tabs.dragging .tab-pill{transition:none}
 .tabs button{
-  position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;font-size:.64em;font-weight:600;opacity:.7;padding:8px 2px;border-radius:999px;
-  transition:transform .38s var(--spring),opacity .28s var(--ease);
+  position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:3px;font-size:.62em;font-weight:600;opacity:.7;padding:7px 4px;border-radius:999px;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:transform .32s var(--spring),opacity .28s var(--ease);
 }
-.tabs button.on{opacity:1;transform:scale(1.08) translateY(-1px)}
+.tabs button.on{opacity:1;font-weight:700}
 .tabs button.on .i{filter:drop-shadow(0 0 calc(var(--glow)*.35px) var(--gc))}
 
 .np{
@@ -739,34 +745,28 @@ function bindLiquidPill(barId,pillId,items,getVal,onPick){
   if(!bar||!pill)return;
   const btns=[...bar.querySelectorAll('button')];
   if(!btns.length)return;
-  const stretch=(w,x,extra=1.07)=>{
-    pill.style.width=w+'px';
-    pill.style.transform=`translateX(${x}px) scaleX(${extra})`;
-    clearTimeout(pill._t);
-    pill._t=setTimeout(()=>{pill.style.transform=`translateX(${x}px) scaleX(1)`},180);
-  };
   const sync=()=>{
     const idx=Math.max(0,items.findIndex(x=>x[0]===getVal()));
     const b=btns[idx];
     if(!b)return;
-    const w=Math.min(bar.clientWidth-8,b.offsetWidth+10);
-    const x=Math.max(0,Math.min(bar.clientWidth-8-w,b.offsetLeft-4-5));
-    stretch(w,x,1.04);
+    const pad=barId==='#tabs'?5:4;
+    pill.style.width=b.offsetWidth+'px';
+    pill.style.transform=`translateX(${b.offsetLeft-pad}px)`;
   };
   sync();
   if(bar.dataset.bound)return;
   bar.dataset.bound='1';
   let dragging=false,lastIdx=-1;
   const pick=x=>{
-    const r=bar.getBoundingClientRect(),rel=Math.max(0,Math.min(r.width-8,x-r.left-4));
+    const r=bar.getBoundingClientRect(),pad=barId==='#tabs'?5:4;
+    const rel=Math.max(0,Math.min(r.width-pad*2,x-r.left-pad));
     const curBtns=[...bar.querySelectorAll('button')];
     let idx=0,best=1e9;
-    curBtns.forEach((b,i)=>{const c=b.offsetLeft-4+b.offsetWidth/2;const d=Math.abs(rel-c);if(d<best){best=d;idx=i}});
+    curBtns.forEach((b,i)=>{const c=b.offsetLeft-pad+b.offsetWidth/2;const d=Math.abs(rel-c);if(d<best){best=d;idx=i}});
     const b=curBtns[idx];
-    const w=Math.min(r.width-8,b.offsetWidth+10);
-    const px=Math.max(0,Math.min(r.width-8-w,rel-w/2));
-    pill.style.width=w+'px';
-    pill.style.transform=`translateX(${px}px) scaleX(1.09)`;
+    const px=Math.max(0,Math.min(r.width-pad*2-b.offsetWidth,b.offsetLeft-pad));
+    pill.style.width=b.offsetWidth+'px';
+    pill.style.transform=`translateX(${px}px)`;
     curBtns.forEach((el,i)=>el.classList.toggle('on',i===idx));
     if(idx!==lastIdx){lastIdx=idx;const v=items[idx][0];if(getVal()!==v){onPick(v);navigator.vibrate&&navigator.vibrate(8)}}
   };
@@ -929,7 +929,7 @@ soff:async e=>{const t=Tk(e.dataset.id);t.off?await uncache(t):await cache(t);re
 sed:()=>{st.sh='e';sheet()},
 ssave:async()=>{const t=Tk(sheetT);['title','artist','album','genre'].forEach(k=>t[k]=$('#e_'+k).value.trim()||t[k]);t.lyr=$('#e_lyr').value;if(t.off)await cache(t);st.sh=null;render()},
 scov:()=>$('#fC').click(),
-sdel:async()=>{const t=Tk(sheetT),c=cu();if(t.off)await uncache(t);const wasCur=c&&c.k===t.k;T=T.filter(x=>x.k!==t.k);queue=queue.filter(k=>k!==t.k);if(wasCur){au.pause();qi=-1;st.np=0}else if(c)qi=queue.indexOf(c.k);st.sh=null;render()},
+sdel:async()=>{const t=Tk(sheetT),c=cu();if(t.off)await uncache(t);const wasCur=c&&c.k===t.k;T=T.filter(x=>x.k!==t.k);queue=queue.filter(k=>k!==t.k);if(wasCur){au.pause();qi=-1;st.np=0;$('#bgc').style.backgroundImage=''}else if(c)qi=queue.indexOf(c.k);st.sh=null;render()},
 bs:e=>{S.bs=e.dataset.v;save();render()},
 txt:e=>{S.txt=e.dataset.v;theme();save();render()},
 mq:()=>{S.mq=S.mq?0:1;save();marq();render()},
