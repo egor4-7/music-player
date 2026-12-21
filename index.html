@@ -15,8 +15,8 @@
   --pulse:0;--pulse-amt:.6;
   --fg:#ffffff;--fg-sub:rgba(255,255,255,.78);--sh-rgb:30,30,44;--sh-fg:#ffffff;
   --ease:cubic-bezier(.22,1,.36,1);
-  --dock-y:156px;--dock-x:0px;--dock-scale:1;
-  --mini-y:88px;--tabs-y:14px;--sdrop-y:274px;--scr-bot:264px;
+  --dock-y:84px;--dock-x:0px;--dock-scale:1;
+  --mini-y:176px;--tabs-y:14px;--sdrop-y:274px;--scr-bot:264px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{
@@ -46,8 +46,8 @@ button:active{transform:scale(.93)}
   font-size:calc(var(--fs)*1px);transition:background .5s var(--ease),color .3s var(--ease);
 }
 .app::after{
-  content:"";position:absolute;left:0;right:0;bottom:0;height:182px;z-index:4;pointer-events:none;
-  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--c2) 90%,transparent) 58%,var(--c2) 100%);
+  content:"";position:absolute;left:0;right:0;bottom:0;height:196px;z-index:4;pointer-events:none;
+  background:linear-gradient(180deg,transparent 0%,color-mix(in srgb,var(--c2) 92%,transparent) 56%,var(--c2) 100%);
 }
 @media(min-width:520px) and (orientation:portrait){
   .app{border-radius:40px;box-shadow:0 30px 70px rgba(0,0,0,.28)}
@@ -66,11 +66,11 @@ button:active{transform:scale(.93)}
   border-bottom-color:rgba(255,255,255,.14);
   box-shadow:0 10px 28px rgba(0,0,0,.14),inset 0 1px 1px rgba(255,255,255,.45),inset 0 -1px 2px rgba(0,0,0,.08);
 }
-.mini.gl,.tabs.gl{
+.mini.gl,.tabs.gl,#dock .search.gl,#dock .seg.gl{
   background:linear-gradient(
     145deg,
-    color-mix(in srgb,var(--c2) 60%,rgba(255,255,255,.28)),
-    color-mix(in srgb,var(--c2) 76%,rgba(255,255,255,.14))
+    color-mix(in srgb,var(--c2) 72%,rgba(255,255,255,.3)),
+    color-mix(in srgb,var(--c2) 86%,rgba(255,255,255,.16))
   );
 }
 
@@ -114,10 +114,10 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
 .seg.dragging .seg-pill{transition:none}
 .seg button{
   position:relative;z-index:1;flex:1;text-align:center;padding:8px 2px;border-radius:18px;
-  font-size:.76em;font-weight:600;opacity:.76;white-space:nowrap;
+  font-size:.74em;font-weight:600;opacity:.76;white-space:nowrap;
   transition:transform .32s var(--ease),opacity .28s var(--ease);
 }
-.seg button.on{opacity:1;transform:scale(1.08);font-weight:700}
+.seg button.on{opacity:1;transform:scale(1.06);font-weight:700}
 
 #dock{
   position:absolute;
@@ -126,7 +126,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
   bottom:calc(var(--dock-y) + env(safe-area-inset-bottom,0px));
   transform:translateX(var(--dock-x)) scale(var(--dock-scale));
   transform-origin:center bottom;
-  z-index:5;pointer-events:none;
+  z-index:6;pointer-events:none;
 }
 #dock:not(:empty){pointer-events:auto}
 #dock .dr{display:flex;gap:8px;align-items:center;margin-bottom:8px}
@@ -179,7 +179,7 @@ h3{margin:20px 4px 8px;font-size:.78em;text-transform:uppercase;letter-spacing:.
 .empty{text-align:center;padding:50px 20px;opacity:.95}.empty .i{width:54px;height:54px;margin:0 auto 14px;opacity:.85}.empty p{color:var(--fg-sub);margin:6px 0 18px}
 .card{border-radius:22px;padding:12px 14px}
 .rw{display:flex;align-items:center;gap:12px;margin:8px 0}.rw label{flex:1}.rw input[type=range]{flex:1.3;accent-color:var(--ac)}
-.rw output{width:52px;text-align:right;opacity:.85;font-size:.82em;white-space:nowrap}
+.rw output{width:54px;text-align:right;opacity:.85;font-size:.82em;white-space:nowrap}
 .rw input[type=color]{width:44px;height:30px;border:1px solid rgba(255,255,255,.45);border-radius:9px;padding:0;background:none}
 
 .swr{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
@@ -202,19 +202,15 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
   bottom:calc(var(--mini-y) + env(safe-area-inset-bottom,0px));
+  transform:translateX(var(--mini-x,0px));
   height:58px;border-radius:999px;display:none;align-items:center;gap:8px;padding:0 10px 0 8px;overflow:hidden;z-index:5;
   box-sizing:border-box;
   box-shadow:0 12px 30px rgba(0,0,0,.22),inset 0 1px 2px rgba(255,255,255,.45);
 }
-.mini-tx{flex:0 1 48%;min-width:0;cursor:pointer}
+.mini-tx{flex:1;min-width:0;cursor:pointer}
 .mini-tx b,.mini-tx span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .mini-tx b{font-weight:600}.mini-tx span{font-size:.82em;color:var(--fg-sub)}
-.mini-spacer{flex:1;min-width:0}
 .mini button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
-.mini .sbtn{
-  background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.1));
-  border:1px solid rgba(255,255,255,.35);
-}
 .mini .pbtn{
   background:linear-gradient(145deg,rgba(255,255,255,.32),rgba(255,255,255,.12));
   border:1px solid rgba(255,255,255,.35);
@@ -226,7 +222,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 }
 .mini-sbox input{all:unset;flex:1;min-width:0;font-size:.9em;color:var(--fg)}
 .mini-sbox input::placeholder{color:var(--fg-sub)}
-.mini.searching .mini-tx,.mini.searching .mini-spacer,.mini.searching .sbtn,.mini.searching .pbtn,.mini.searching [data-a="nx"]{display:none}
+.mini.searching .mini-tx,.mini.searching .pbtn,.mini.searching [data-a="nx"]{display:none}
 .mp{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.25)}.mp i{display:block;height:100%;background:var(--ac)}
 
 .sdrop{
@@ -234,7 +230,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
   bottom:calc(var(--sdrop-y) + env(safe-area-inset-bottom,0px));
-  max-height:240px;overflow-y:auto;border-radius:22px;padding:6px;z-index:7;display:none;
+  max-height:240px;overflow-y:auto;border-radius:22px;padding:6px;z-index:8;display:none;
   scrollbar-width:none;
 }
 .sdrop::-webkit-scrollbar{display:none}
@@ -250,7 +246,7 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
   left:max(16px,env(safe-area-inset-left,0px));
   right:max(16px,env(safe-area-inset-right,0px));
   bottom:calc(var(--tabs-y) + env(safe-area-inset-bottom,0px));
-  display:flex;padding:6px;border-radius:999px;z-index:6;touch-action:none;
+  display:flex;padding:6px;border-radius:999px;z-index:7;touch-action:none;
   box-sizing:border-box;
   box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px 2px rgba(255,255,255,.5),inset 0 -1px 2px rgba(0,0,0,.1);
 }
@@ -264,10 +260,10 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 .tabs.dragging .tab-pill{transition:none}
 .tabs button{
   position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:3px;font-size:.68em;font-weight:600;opacity:.68;padding:8px 0;border-radius:24px;
+  gap:3px;font-size:.64em;font-weight:600;opacity:.68;padding:8px 0;border-radius:24px;
   transition:transform .34s var(--ease),opacity .3s var(--ease);
 }
-.tabs button.on{opacity:1;transform:scale(1.1)}
+.tabs button.on{opacity:1;transform:scale(1.08)}
 .tabs button.on .i{filter:drop-shadow(0 0 calc(var(--glow)*.35px) var(--gc))}
 
 .np{
@@ -402,9 +398,9 @@ let wph=0,PL=[],PF=[],AC=null,slpAt=0,slpTrack=0,dbReady=false,listLimit=40;
 const D={
   th:0,tone:null,acc:null,gc:null,glow:20,fs:15,ic:24,pb:60,cv:88,rad:26,blur:16,op:18,
   vol:100,spd:100,pulse:1,pulseAmt:60,auto:1,bs:'classic',bt:4,bk:12,autoc:1,tlt:0,mq:1,txt:'auto',
-  dockPos:'dock',dockHideMini:0,segMode:'bar',
-  dockY:156,dockX:0,dockScale:100,miniY:88,tabsY:14,
-  dockY_l:124,dockX_l:0,dockScale_l:100,miniY_l:78,tabsY_l:10
+  dockPos:'dock',dockHideMini:0,segMode:'bar',posTarget:'dock',
+  dockY:84,dockX:0,dockScale:100,miniY:176,miniX:0,tabsY:14,
+  dockY_l:76,dockX_l:0,dockScale_l:100,miniY_l:160,miniX_l:0,tabsY_l:10
 };
 const FQ=[31,62,125,250,500,1000,2000,4000,8000,16000];
 const PR={Flat:[0,0,0,0,0,0,0,0,0,0],"Бас":[6,5,4,2,0,0,0,0,0,0],"Вокал":[-2,-2,-1,1,3,4,3,1,0,-1],"Высокие":[0,0,0,0,0,1,3,4,5,6],"Рок":[5,3,1,-1,-2,0,2,4,5,5],"Электро":[5,4,1,0,-2,2,1,2,4,5],"Поп":[-1,2,4,4,2,0,-1,-1,-1,-1]};
@@ -448,8 +444,12 @@ const shade=(h,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*k).t
 const fmt=s=>isFinite(s)&&s>0?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
 let S={...D},F=new Set(),EQ={on:1,g:Array(10).fill(0),pre:0,p:'Flat'},T=[],queue=[],qi=-1,shuf=0,rep=0,K=0,pv=0,sheetT=null;
 const st={tab:'lib',seg:'songs',det:null,q:'',np:0,sh:null,src:'',mSearch:0};
-const TABS=[['lib','Библиотека','music'],['fav','Избранное','heart'],['eq','Эквалайзер','eq'],['set','Настройки','gear']];
+const TABS=[['lib','Библиотека','music'],['fav','Избранное','heart'],['search','Поиск','search'],['eq','Эквалайзер','eq'],['set','Настройки','gear']];
 const SEGS=[['songs','Песни'],['artists','Артисты'],['albums','Альбомы'],['genres','Жанры'],['lists','Плейлисты']];
+const POS_TARGETS=[
+  ['dock','Док','dockY','dockY_l','dockX','dockX_l',0,320],
+  ['mini','Сейчас играет','miniY','miniY_l','miniX','miniX_l',60,360]
+];
 try{const j=JSON.parse(localStorage.getItem('mpapp')||'{}');if(j.S)Object.assign(S,j.S);if(j.F)F=new Set(j.F);if(j.EQ)EQ=j.EQ;if(j.PL)PL=j.PL;if(j.PF)PF=j.PF}catch(e){}
 const save=()=>{try{localStorage.setItem('mpapp',JSON.stringify({S,F:[...F],EQ,PL,PF}))}catch(e){}};
 const dbo=()=>new Promise((r,j)=>{const q=indexedDB.open('mpdb',1);q.onupgradeneeded=()=>q.result.createObjectStore('t',{keyPath:'id'});q.onsuccess=()=>r(q.result);q.onerror=()=>j()});
@@ -528,10 +528,11 @@ function isLand(){return window.innerWidth>window.innerHeight}
 function dockProfile(){
   const l=isLand();
   return{
-    y:Number(l?S.dockY_l:S.dockY)??156,
+    y:Number(l?S.dockY_l:S.dockY)??84,
     x:Number(l?S.dockX_l:S.dockX)??0,
     scale:Number(l?S.dockScale_l:S.dockScale)??100,
-    miniY:Number(l?S.miniY_l:S.miniY)??88,
+    miniY:Number(l?S.miniY_l:S.miniY)??176,
+    miniX:Number(l?S.miniX_l:S.miniX)??0,
     tabsY:Number(l?S.tabsY_l:S.tabsY)??14
   };
 }
@@ -542,12 +543,13 @@ function applyDockVars(){
   rs.setProperty('--dock-x',p.x+'px');
   rs.setProperty('--dock-scale',(p.scale/100).toFixed(2));
   rs.setProperty('--mini-y',p.miniY+'px');
+  rs.setProperty('--mini-x',p.miniX+'px');
   rs.setProperty('--tabs-y',p.tabsY+'px');
-  const scrBot=Math.max(p.y+118,p.miniY+140,p.tabsY+180);
-  rs.setProperty('--scr-bot',scrBot+'px');
   const dock=$('#dock');
   const hasDock=dock&&dock.children.length>0;
-  rs.setProperty('--sdrop-y',(hasDock?p.y+118:p.miniY+74)+'px');
+  const scrBot=Math.max(p.miniY+86,p.y+122,p.tabsY+180);
+  rs.setProperty('--scr-bot',scrBot+'px');
+  rs.setProperty('--sdrop-y',(hasDock?Math.max(p.y+118,p.miniY+74):p.miniY+74)+'px');
 }
 
 function theme(){
@@ -640,19 +642,28 @@ function screen0(){
 <div class="gl card eqb">${FQ.map((f,i)=>`<div class="band"><output>${EQ.g[i]>0?'+':''}${EQ.g[i]}</output><div class="vs"><input type="range" min="-12" max="12" step="1" value="${EQ.g[i]}" data-b="${i}"></div><span>${f>=1000?f/1000+'k':f}</span></div>`).join('')}</div>
 <div class="gl card" style="margin-top:12px"><div class="rw"><label>Предусиление, дБ</label><input type="range" min="-12" max="12" value="${EQ.pre}" data-pre><output>${EQ.pre}</output></div></div>`;
   const t=TH[S.th],used=T.filter(x=>x.off),mb=(used.reduce((s,x)=>s+x.size,0)/1048576).toFixed(1);
-  const dp=dockProfile(),land=isLand(),ky=land?'dockY_l':'dockY',kx=land?'dockX_l':'dockX',ks=land?'dockScale_l':'dockScale',km=land?'miniY_l':'miniY',kt=land?'tabsY_l':'tabsY';
+  const dp=dockProfile(),land=isLand();
+  const pt=POS_TARGETS.find(x=>x[0]===(S.posTarget||'dock'))||POS_TARGETS[0];
+  const ky=land?pt[3]:pt[2],kx=land?pt[5]:pt[4];
+  const curY=Number(S[ky]??dp.y),curX=Number(S[kx]??dp.x);
+  const ks=land?'dockScale_l':'dockScale',kt=land?'tabsY_l':'tabsY';
   return`<header><h1>Настройки</h1></header>
-<h3>Нижний бар, поиск и разделы (${land?'Альбом':'Портрет'})</h3>
+<h3>Док, поиск и «Сейчас играет» (${land?'Альбом':'Портрет'})</h3>
 <div class="gl card">
+  <div class="chips" style="margin:0 0 8px">
+    ${POS_TARGETS.map(([k,l])=>`<button class="chip${(S.posTarget||'dock')===k?' act':''}" data-a="posTarget" data-v="${k}">${l}</button>`).join('')}
+  </div>
+  <div class="rw"><label>Вверх / вниз (${pt[1]})</label><input type="range" data-dk="${ky}" min="${pt[6]}" max="${pt[7]}" value="${curY}"><output>${curY}px</output></div>
+  <div class="rw"><label>Влево / вправо (${pt[1]})</label><input type="range" data-dk="${kx}" min="-64" max="64" value="${curX}"><output>${curX}px</output></div>
+  <div class="rw"><label>Масштаб дока, %</label><input type="range" data-dk="${ks}" min="80" max="115" value="${dp.scale}"><output>${dp.scale}%</output></div>
+  <div class="rw"><label>Высота таб-бара</label><input type="range" data-dk="${kt}" min="4" max="44" value="${dp.tabsY}"><output>${dp.tabsY}px</output></div>
   <div class="rw"><label>Позиция поиска</label><div class="chips" style="margin:0">${[['dock','В доке'],['mini','В мини'],['top','Вверху']].map(([k,l])=>`<button class="chip${S.dockPos===k?' act':''}" style="padding:6px 10px;font-size:.78em" data-a="dockPos" data-v="${k}">${l}</button>`).join('')}</div></div>
   <div class="rw"><label>Разделы (Песни, Альбомы…)</label><div class="chips" style="margin:0">${[['bar','Док'],['hide','Скрыть']].map(([k,l])=>`<button class="chip${S.segMode===k?' act':''}" style="padding:6px 10px;font-size:.78em" data-a="segMode" data-v="${k}">${l}</button>`).join('')}</div></div>
   <div class="rw"><label>Прятать мини-плеер в библиотеке</label>${tg('dockHideMini',S.dockHideMini)}</div>
-  <div class="rw"><label>Высота дока</label><input type="range" data-dk="${ky}" min="64" max="260" value="${dp.y}"><output>${dp.y}px</output></div>
-  <div class="rw"><label>Сдвиг дока по X</label><input type="range" data-dk="${kx}" min="-48" max="48" value="${dp.x}"><output>${dp.x}px</output></div>
-  <div class="rw"><label>Масштаб дока, %</label><input type="range" data-dk="${ks}" min="80" max="115" value="${dp.scale}"><output>${dp.scale}%</output></div>
-  <div class="rw"><label>Высота мини-плеера</label><input type="range" data-dk="${km}" min="60" max="180" value="${dp.miniY}"><output>${dp.miniY}px</output></div>
-  <div class="rw"><label>Высота таб-бара</label><input type="range" data-dk="${kt}" min="4" max="44" value="${dp.tabsY}"><output>${dp.tabsY}px</output></div>
-  <div class="acts" style="margin:8px 0 2px"><button class="chip" data-a="dockResetPos">Сбросить расположение</button></div>
+  <div class="acts" style="margin:8px 0 2px">
+    <button class="chip" data-a="import">${ic('plus','s')}Добавить mp3</button>
+    <button class="chip" data-a="dockResetPos">Сбросить позиции</button>
+  </div>
 </div>
 <h3>Профили</h3><div class="gl card">${PF.map((p,i)=>`<div class="row" data-a="pfap" data-i="${i}" style="padding:6px 4px"><div class="tx"><b>${esc(p.n)}</b></div><button data-a="pfdel" data-i="${i}">${ic('x','s')}</button></div>`).join('')}<button class="chip" data-a="pfnew" style="margin:4px 0">${ic('plus','s')}Сохранить текущий вид</button></div>
 <h3>Тема</h3><div class="swr">${TH.map((x,i)=>`<i class="${S.th===i?'on':''}" data-a="th" data-v="${i}" style="background-image:linear-gradient(135deg,${x.c1},${x.ac})"></i>`).join('')}</div>
@@ -703,8 +714,17 @@ function tabs(){
   if(!bar.querySelector('button')){
     bar.innerHTML='<div class="tab-pill" id="tabPill"></div>'+TABS.map(([k,n,i])=>`<button data-a="tab" data-v="${k}">${ic(i)}${n}</button>`).join('');
   }
-  bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===st.tab));
-  bindLiquidPill('#tabs','#tabPill',TABS,()=>st.tab,v=>{st.sel=null;st.tab=v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()});
+  const activeTab=st.mSearch?'search':st.tab;
+  bar.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===activeTab));
+  bindLiquidPill('#tabs','#tabPill',TABS,()=>activeTab,v=>{
+    if(v==='search'){
+      st.sel=null;st.tab='lib';st.det=null;st.mSearch=1;listLimit=40;
+      $('#scr').scrollTop=0;render();
+      setTimeout(()=>($('#q')||$('#mqInp'))?.focus(),30);
+      return;
+    }
+    st.mSearch=0;st.sel=null;st.tab=v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render();
+  });
 }
 function segs(){
   bindLiquidPill('#segBar','#segPill',SEGS,()=>st.seg,v=>{st.sel=null;st.seg=v;listLimit=40;$('#lst').innerHTML=lst();marq()});
@@ -742,18 +762,18 @@ function renderSearchDrop(){
 function mini(){
   const t=cu(),e=$('#mini');
   const hiddenByDock=!!(S.dockHideMini&&st.tab==='lib'&&!st.det&&T.length);
-  const show=!!(t||st.mSearch)&&!st.np&&!hiddenByDock;
+  const show=!!(t||(st.mSearch&&S.dockPos==='mini'))&&!st.np&&!hiddenByDock;
   e.style.display=show?'flex':'none';
   if(!show){$('#sdrop').classList.remove('open');return}
-  const open=!!st.mSearch;
+  const open=!!(st.mSearch&&S.dockPos==='mini');
   e.classList.toggle('searching',open);
   const left=t?`${cv(t,'th')}<div class="mini-tx" data-a="npo"><b>${esc(t.title)}</b><span>${esc(t.artist)}</span></div>`:`<div class="mini-tx"><b>Библиотека</b><span>Поиск</span></div>`;
-  const sBtn=S.dockPos==='mini'?`<button class="sbtn" data-a="mSearchOpen" aria-label="Поиск">${ic('search','s')}</button>`:'';
   const controls=open
     ?`<div class="mini-sbox">${ic('search','s')}<input id="mqInp" placeholder="Треки, альбомы, настройки…" value="${esc(st.q)}"><button data-a="mSearchClose" aria-label="Закрыть поиск">${ic('x','s')}</button></div>`
-    :`<div class="mini-spacer"></div>${sBtn}${t?`<button class="pbtn" data-a="pp">${ic(au.paused?'play':'pause','f')}</button><button data-a="nx">${ic('next','s')}</button>`:''}`;
+    :(t?`<button class="pbtn" data-a="pp">${ic(au.paused?'play':'pause','f')}</button><button data-a="nx">${ic('next','s')}</button>`:'');
   e.innerHTML=`${left}${controls}<div class="mp"><i id="mf"></i></div>`;
-  renderSearchDrop();
+  if(st.mSearch&&S.dockPos==='dock')renderSearchDrop();
+  else $('#sdrop').classList.remove('open');
 }
 
 function npr(){const t=cu(),e=$('#np');e.classList.toggle('open',!!(st.np&&t));if(!t){e.innerHTML='';return}
@@ -785,22 +805,26 @@ function render(){
   applyDockVars();
 }
 const A={
-tab:e=>{st.sel=null;st.tab=e.dataset.v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()},
+tab:e=>{
+  const v=e.dataset.v;
+  if(v==='search'){st.sel=null;st.tab='lib';st.det=null;st.mSearch=1;listLimit=40;$('#scr').scrollTop=0;render();setTimeout(()=>($('#q')||$('#mqInp'))?.focus(),30);return}
+  st.mSearch=0;st.sel=null;st.tab=v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render();
+},
 seg:e=>{st.sel=null;st.seg=e.dataset.v;listLimit=40;render()},
 moreRows:()=>{listLimit+=60;const l=$('#lst');if(l){l.innerHTML=lst();marq()}else render()},
 det:e=>{st.sel=null;st.det={t:e.dataset.t,k:e.dataset.v};listLimit=40;$('#scr').scrollTop=0;render()},
 back:()=>{st.sel=null;st.det=null;listLimit=40;render()},
+posTarget:e=>{S.posTarget=e.dataset.v;save();render()},
 dockPos:e=>{S.dockPos=e.dataset.v;save();render()},
 segMode:e=>{S.segMode=e.dataset.v;save();render()},
 dockHideMini:()=>{S.dockHideMini=S.dockHideMini?0:1;save();render()},
 dockResetPos:()=>{
   const l=isLand();
-  if(l){S.dockY_l=D.dockY_l;S.dockX_l=D.dockX_l;S.dockScale_l=D.dockScale_l;S.miniY_l=D.miniY_l;S.tabsY_l=D.tabsY_l;}
-  else{S.dockY=D.dockY;S.dockX=D.dockX;S.dockScale=D.dockScale;S.miniY=D.miniY;S.tabsY=D.tabsY;}
-  save();applyDockVars();render();toast('Расположение сброшено');
+  if(l){S.dockY_l=D.dockY_l;S.dockX_l=D.dockX_l;S.dockScale_l=D.dockScale_l;S.miniY_l=D.miniY_l;S.miniX_l=D.miniX_l;S.tabsY_l=D.tabsY_l;}
+  else{S.dockY=D.dockY;S.dockX=D.dockX;S.dockScale=D.dockScale;S.miniY=D.miniY;S.miniX=D.miniX;S.tabsY=D.tabsY;}
+  save();applyDockVars();render();toast('Позиции сброшены');
 },
-mSearchOpen:()=>{st.mSearch=1;mini();setTimeout(()=>$('#mqInp')?.focus(),20)},
-mSearchClose:()=>{st.mSearch=0;st.q='';const q=$('#q');if(q)q.value='';const l=$('#lst');if(l)l.innerHTML=lst();mini()},
+mSearchClose:()=>{st.mSearch=0;st.q='';const q=$('#q');if(q)q.value='';const l=$('#lst');if(l)l.innerHTML=lst();mini();tabs()},
 sgoTab:e=>{st.mSearch=0;st.tab=e.dataset.v;st.det=null;listLimit=40;$('#scr').scrollTop=0;render()},
 sgoDet:e=>{st.mSearch=0;st.tab='lib';st.det={t:e.dataset.t,k:e.dataset.v};listLimit=40;$('#scr').scrollTop=0;render()},
 splay:e=>{st.mSearch=0;play(T.map(t=>t.k),e.dataset.id,'Поиск');st.np=1;render()},
@@ -920,7 +944,7 @@ function drawBars(){
     if(S.bs==='wave'&&S.bk>0){const r=S.bk*k/2;g.fillStyle='#fff';g.shadowColor=gcol;g.shadowBlur=Math.min(S.glow*.3,10);g.beginPath();g.arc(Math.max(r,Math.min(W-r,x1)),mid,r,0,7);g.fill()}
   })
 }
-const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','autoc','tlt','mq','txt','dockPos','dockHideMini','segMode','dockY','dockX','dockScale','miniY','tabsY','dockY_l','dockX_l','dockScale_l','miniY_l','tabsY_l'];
+const PK=['th','tone','acc','gc','glow','fs','ic','pb','cv','rad','blur','op','bs','bt','bk','pulseAmt','autoc','tlt','mq','txt','dockPos','dockHideMini','segMode','posTarget','dockY','dockX','dockScale','miniY','miniX','tabsY','dockY_l','dockX_l','dockScale_l','miniY_l','miniX_l','tabsY_l'];
 function autoColor(t){
   if(!t||!t.cov){AC=null;theme();return}
   const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=c.height=24;const g=c.getContext('2d');g.drawImage(im,0,0,24,24);const d=g.getImageData(0,0,24,24).data;let r=0,gr=0,b=0,n=0;
@@ -971,24 +995,16 @@ addEventListener('online',render);addEventListener('offline',render);addEventLis
     const hdr=s.querySelector('header');
     const seg=S.segMode==='hide'?null:s.querySelector('#segBar');
     const q=S.dockPos==='dock'?s.querySelector('.search'):null;
-    const add=hdr&&hdr.querySelector('[data-a="import"]');
     if(hdr)hdr.style.display='';
-    const hasDock=!!((seg||q)&&add);
+    const hasDock=!!(seg||q);
     s.classList.toggle('bot',hasDock);
     dock.innerHTML='';
     if(!hasDock){applyDockVars();return}
     homeHdr=hdr;
-    if(hdr)hdr.style.display='none';
     if(q){
       const r=document.createElement('div');
       r.className='dr';
-      r.append(q,add);
-      dock.append(r);
-    }else if(add){
-      const r=document.createElement('div');
-      r.className='dr';
-      r.style.justifyContent='flex-end';
-      r.append(add);
+      r.append(q);
       dock.append(r);
     }
     if(seg)dock.append(seg);
