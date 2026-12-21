@@ -1,4 +1,4 @@
-const CACHE_NAME = 'liquid-glass-player-v5';
+const CACHE_NAME = 'liquid-glass-player-v6';
 const ASSETS = ['./', './music_player.html'];
 
 self.addEventListener('install', (event) => {
