@@ -87,8 +87,6 @@ button:active{transform:scale(.92)}
   position:absolute;inset:0;z-index:1;overflow-y:auto;
   padding:calc(20px + env(safe-area-inset-top,0px)) 16px calc(206px + env(safe-area-inset-bottom,0px));
   scrollbar-width:none;transition:opacity .26s var(--ease);
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 148px),rgba(0,0,0,.25) calc(100% - 76px),transparent 100%);
-  mask-image:linear-gradient(to bottom,transparent 0%,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 148px),rgba(0,0,0,.25) calc(100% - 76px),transparent 100%);
 }
 #scr::-webkit-scrollbar{display:none}
 #scr.bot{padding-bottom:calc(var(--scr-bot) + env(safe-area-inset-bottom,0px))}
@@ -378,6 +376,18 @@ canvas#viz{width:100%;height:110px;border-radius:22px;display:block}
 #toast{position:absolute;left:16px;right:16px;top:calc(16px + env(safe-area-inset-top,0px));z-index:30;padding:10px 14px;border-radius:16px;text-align:center;font-size:.9em;opacity:0;transform:translateY(-10px);transition:opacity .28s var(--ease),transform .34s var(--spring);pointer-events:none;background:rgba(40,40,56,.92);color:#fff}
 .mi{display:inline-block;font-style:normal;animation:mq var(--t,6s) ease-in-out infinite alternate;will-change:transform}
 @keyframes mq{0%,14%{transform:translateX(0)}86%,100%{transform:translateX(var(--d))}}
+
+/* iPhone с экрана «Домой»: растянуть на весь экран */
+@media (display-mode:standalone) and (orientation:portrait) and (max-width:519px){
+  html,body{height:100vh;height:100dvh}
+  .app{height:100vh;height:100dvh;max-width:none;max-height:none;border-radius:0}
+}
+
+/* низ как верх: список просвечивает до самого края */
+#scr{
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 110px),rgba(0,0,0,.35) 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.35) 56px,#000 108px,#000 calc(100% - 110px),rgba(0,0,0,.35) 100%);
+}
 </style>
 </head>
 <body>
@@ -929,7 +939,7 @@ soff:async e=>{const t=Tk(e.dataset.id);t.off?await uncache(t):await cache(t);re
 sed:()=>{st.sh='e';sheet()},
 ssave:async()=>{const t=Tk(sheetT);['title','artist','album','genre'].forEach(k=>t[k]=$('#e_'+k).value.trim()||t[k]);t.lyr=$('#e_lyr').value;if(t.off)await cache(t);st.sh=null;render()},
 scov:()=>$('#fC').click(),
-sdel:async()=>{const t=Tk(sheetT),c=cu();if(t.off)await uncache(t);const wasCur=c&&c.k===t.k;T=T.filter(x=>x.k!==t.k);queue=queue.filter(k=>k!==t.k);if(wasCur){au.pause();qi=-1;st.np=0;$('#bgc').style.backgroundImage=''}else if(c)qi=queue.indexOf(c.k);st.sh=null;render()},
+sdel:async()=>{const t=Tk(sheetT),c=cu();if(t.off)await uncache(t);const wasCur=c&&c.k===t.k;T=T.filter(x=>x.k!==t.k);queue=queue.filter(k=>k!==t.k);if(wasCur){au.pause();au.removeAttribute('src');queue=[];qi=-1;st.np=0;$('#bgc').style.backgroundImage=''}else if(c)qi=queue.indexOf(c.k);st.sh=null;render()},
 bs:e=>{S.bs=e.dataset.v;save();render()},
 txt:e=>{S.txt=e.dataset.v;theme();save();render()},
 mq:()=>{S.mq=S.mq?0:1;save();marq();render()},
